@@ -957,10 +957,6 @@
   (add-hook 'pyvenv-post-activate-hooks
             (lambda () (when (bound-and-true-p lsp-mode) (lsp-restart-workspace)))))
 
-(use-package jedi
-  :ensure t)
-
-
 ;;================================================================================
 ;;
 ;; Git
