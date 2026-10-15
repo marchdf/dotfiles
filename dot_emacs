@@ -215,14 +215,21 @@
   ;; https://emacs-lsp.github.io/lsp-mode/page/performance/
   ;; https://bling.github.io/blog/2016/01/18/why-are-you-changing-gc-cons-threshold/
   (setq gc-cons-threshold 100000000)
-  (defun my-minibuffer-setup-hook ()
+  (defvar my-minibuffer-gc-cons-threshold-stack nil
+    "Saved GC thresholds for active minibuffers.")
+
+  (defun my-minibuffer-gc-setup ()
+    "Raise the GC threshold while a minibuffer is active."
+    (push gc-cons-threshold my-minibuffer-gc-cons-threshold-stack)
     (setq gc-cons-threshold most-positive-fixnum))
 
-  (defun my-minibuffer-exit-hook ()
-    (setq gc-cons-threshold 100000000))
+  (defun my-minibuffer-gc-exit ()
+    "Restore the GC threshold saved for the exiting minibuffer."
+    (when my-minibuffer-gc-cons-threshold-stack
+      (setq gc-cons-threshold (pop my-minibuffer-gc-cons-threshold-stack))))
 
-  (add-hook 'minibuffer-setup-hook #'my-minibuffer-setup-hook)
-  (add-hook 'minibuffer-exit-hook #'my-minibuffer-exit-hook)
+  (add-hook 'minibuffer-setup-hook #'my-minibuffer-gc-setup)
+  (add-hook 'minibuffer-exit-hook #'my-minibuffer-gc-exit)
 
   ;; Increase the amount of data which Emacs reads from the process
   (setq read-process-output-max (* 1024 1024)) ;; 1mb
@@ -1337,11 +1344,11 @@
 (my-keys-minor-mode 1)
 
 ;; Turn off the custom mode in the minibuffer
-(defun my-minibuffer-setup-hook ()
+(defun my-minibuffer-disable-keys ()
   "Turn off my keymap in the minibuffer."
   (my-keys-minor-mode 0))
 
-(add-hook 'minibuffer-setup-hook 'my-minibuffer-setup-hook)
+(add-hook 'minibuffer-setup-hook #'my-minibuffer-disable-keys)
 
 (provide '.emacs)
 ;;; .emacs ends here
