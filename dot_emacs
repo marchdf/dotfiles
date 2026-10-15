@@ -1286,20 +1286,6 @@
 
 ;;================================================================================
 ;;
-;; claude-code-ide
-;;
-;;================================================================================
-;; :vc keyword requires Emacs 30+, use eval to prevent parsing on older versions
-(when (>= emacs-major-version 30)
-  (eval '(use-package claude-code-ide
-           :vc (:url "https://github.com/manzaltu/claude-code-ide.el" :rev :newest)
-           :bind ("C-c C-'" . claude-code-ide-menu)
-           :config
-           (claude-code-ide-emacs-tools-setup))))
-
-
-;;================================================================================
-;;
 ;; Miscellaneous functions
 ;;
 ;;================================================================================
