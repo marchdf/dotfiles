@@ -652,8 +652,8 @@
 ;; Latex
 ;;
 ;;================================================================================
-(use-package auctex
-  :ensure t
+(use-package tex
+  :ensure auctex
   :mode
   ("\\.tex\\'" . LaTeX-mode)
   :commands (latex-mode LaTeX-mode plain-tex-mode)
