@@ -314,15 +314,6 @@
            (treesit-available-p)
            (fboundp 'treesit-language-available-p))
   :config
-  (setq major-mode-remap-alist
-         '((bash-mode . bash-ts-mode)
-          (sh-mode . bash-ts-mode)
-          (c-mode . c-ts-mode)
-          (c++-mode . c++-ts-mode)
-          (cmake-mode . cmake-ts-mode)
-          (python-mode . python-ts-mode)
-          (conf-toml-mode . toml-ts-mode)
-          (yaml-mode . yaml-ts-mode)))
   (use-package treesit-auto
     :ensure t
     :config
