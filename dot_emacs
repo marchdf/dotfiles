@@ -163,10 +163,7 @@
 (use-package lsp-mode
   :ensure t
   :commands lsp
-  :hook ((c-mode c-ts-mode
-          c++-mode c++-ts-mode
-          objc-mode
-          python-mode python-ts-mode
+  :hook ((python-mode python-ts-mode
           sh-mode
           bash-mode bash-ts-mode) . lsp-deferred)
   :init
@@ -247,23 +244,28 @@
     :config
     (setq lsp-ui-flycheck-enable t))
 
-  ;; Servers
-  ;; ccls is in homebrew, to compile from source do:
-  ;;  $ git clone --depth=1 --recursive https://github.com/MaskRay/ccls
-  ;;  $ cd ccls
-  ;;  $ cmake -H. -BRelease -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local/opt/llvm -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++
-  ;;  $ VERBOSE=1 cmake --build Release
-  (use-package ccls
-    :ensure t
-    :after (lsp-mode)
-    :bind
-    ("C-c f m" . ccls-member-hierarchy)
-    ("C-c f i" .  ccls-inheritance-hierarchy)
-    :hook ((c-mode c++-mode objc-mode) .
-           (lambda () (require 'ccls) (lsp))))
-
   (setq lsp-prefer-flymake nil)
   (setq lsp-file-watch-threshold 2000))
+
+;; ccls is in homebrew, to compile from source do:
+;;  $ git clone --depth=1 --recursive https://github.com/MaskRay/ccls
+;;  $ cd ccls
+;;  $ cmake -H. -BRelease -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local/opt/llvm -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++
+;;  $ VERBOSE=1 cmake --build Release
+(use-package ccls
+  :ensure t
+  :defer t
+  :init
+  (defun my-ccls-start-lsp ()
+    "Load ccls before starting deferred LSP in a C-family buffer."
+    (require 'ccls)
+    (lsp-deferred))
+  :hook ((c-mode c-ts-mode
+          c++-mode c++-ts-mode
+          objc-mode objc-ts-mode) . my-ccls-start-lsp)
+  :bind
+  ("C-c f m" . ccls-member-hierarchy)
+  ("C-c f i" . ccls-inheritance-hierarchy))
 
 (use-package dap-mode
   :ensure t
@@ -284,7 +286,9 @@
          (dap-session-created . (lambda (_args) (dap-hydra)))
          (dap-stopped . (lambda (_args) (dap-hydra)))
          (dap-terminated . (lambda (&_rest) (dap-hydra/nil)))
-         ((c-mode c++-mode objc-mode) . (lambda () (require 'dap-lldb)))))
+         ((c-mode c-ts-mode
+           c++-mode c++-ts-mode
+           objc-mode objc-ts-mode) . (lambda () (require 'dap-lldb)))))
 
 
 ;;================================================================================
