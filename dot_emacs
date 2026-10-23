@@ -275,7 +275,7 @@
   (dap-register-debug-template
    "LLDB::PeleG"
    (list :type "lldb"
-         :cwd "/Users/mhenryde/combustion/Pele/PeleG/MyBuild"
+         :cwd "${workspaceFolder}"
          :request "launch"
          :program "pelec"
          :args ["input-3d"]
@@ -932,7 +932,6 @@
 (use-package pyvenv
   :ensure t
   :config
-  (pyvenv-workon "dotfiles")
   (pyvenv-tracking-mode 1)
   (add-hook 'pyvenv-post-activate-hooks
             (lambda () (when (bound-and-true-p lsp-mode) (lsp-restart-workspace)))))
