@@ -1,4 +1,4 @@
-;;; .emacs --- Personal Emacs configuration -*- lexical-binding: t; -*-
+;;; .emacs --- Personal Emacs configuration -*- mode: emacs-lisp; lexical-binding: t; -*-
 ;;;
 ;;; Commentary:
 ;;;
@@ -290,6 +290,20 @@
   (global-flycheck-mode)
   :config
   (setq flycheck-python-flake8-executable "flake8"))
+
+
+;;================================================================================
+;;
+;; Emacs Lisp formatting
+;;
+;;================================================================================
+(use-package elisp-autofmt
+  :ensure t
+  :commands (elisp-autofmt-buffer)
+  :custom
+  (fill-column 100)
+  (elisp-autofmt-format-quoted nil)
+  (elisp-autofmt-load-packages-local '("use-package-core")))
 
 
 ;;================================================================================
