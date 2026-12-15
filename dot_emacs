@@ -1129,7 +1129,7 @@
 (use-package elfeed
   :ensure t
   :bind ("C-x w" . elfeed)
-  :config (setq elfeed-feeds '(("http://rss.rtbf.be/media/rss/audio/c21-class_recent.xml" podcast))))
+  :custom (elfeed-feeds '(("http://rss.rtbf.be/media/rss/audio/c21-class_recent.xml" podcast))))
 
 
 ;;================================================================================
