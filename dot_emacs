@@ -754,9 +754,9 @@
         :config
         (use-package flyspell-correct
           :ensure t
-          :bind
-          ;;("C-c s" . 'flyspell-correct-previous-word-generic)
-          )
+          :bind (:map flyspell-mode-map
+                      ("C-." . flyspell-correct-at-point)
+                      ("C-;" . flyspell-correct-wrapper)))
 
         ;; No spell check for code snippets in Markdown
         (defun flyspell-verify-text-word ()
