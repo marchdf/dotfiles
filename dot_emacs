@@ -44,7 +44,7 @@
 (setq default-input-method "latin-1-prefix")
 
 ;;Turn alarm completely off
-(setq ring-bell-function 'ignore )
+(setq ring-bell-function 'ignore)
 
 ;; Never follow symlinks (don't prompt to ask). This allows me to keep
 ;; the syntax coloring when editing a symlinked file (useful for the
@@ -80,13 +80,12 @@
 (when (and (boundp 'native-comp-eln-load-path)
            (fboundp 'native-comp-available-p)
            (native-comp-available-p))
-  (setcar native-comp-eln-load-path
-          (expand-file-name (format "eln-cache-%s-%s/" emacs-version arch)
-                            user-emacs-directory)))
+  (setcar
+   native-comp-eln-load-path
+   (expand-file-name (format "eln-cache-%s-%s/" emacs-version arch) user-emacs-directory)))
 
 (setq package-user-dir
-      (expand-file-name (format "elpa-%s-%s" emacs-version arch)
-                        user-emacs-directory))
+      (expand-file-name (format "elpa-%s-%s" emacs-version arch) user-emacs-directory))
 
 ;;================================================================================
 ;;
@@ -96,8 +95,7 @@
 
 ;; Package archives and priorities
 (require 'package)
-(add-to-list 'package-archives
-             '("melpa" . "https://melpa.org/packages/"))
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
 (setq package-archive-priorities
       '(("gnu" . 30)
         ("nongnu" . 20)
@@ -119,8 +117,7 @@
 ;;
 ;;================================================================================
 (use-package recentf
-  :config
-  (recentf-mode 1))
+  :config (recentf-mode 1))
 
 
 ;;================================================================================
@@ -131,8 +128,7 @@
 (use-package exec-path-from-shell
   :if (memq window-system '(mac ns x))
   :ensure t
-  :config
-  (exec-path-from-shell-copy-envs '("PATH" "DICPATH")))
+  :config (exec-path-from-shell-copy-envs '("PATH" "DICPATH")))
 
 
 ;;================================================================================
@@ -160,8 +156,7 @@
       (setq-local company-backends
                   '((company-shell company-shell-env company-capf
                                    company-files company-dabbrev))))
-    :hook ((sh-mode bash-ts-mode shell-mode eshell-mode fish-mode)
-           . company-shell-backends))
+    :hook ((sh-mode bash-ts-mode shell-mode eshell-mode fish-mode) . company-shell-backends))
 
   (setq company-show-numbers t)
   (global-company-mode))
@@ -175,9 +170,7 @@
 (use-package lsp-mode
   :ensure t
   :commands lsp
-  :hook ((python-mode python-ts-mode
-          sh-mode
-          bash-mode bash-ts-mode) . lsp-deferred)
+  :hook ((python-mode python-ts-mode sh-mode bash-mode bash-ts-mode) . lsp-deferred)
   :init
   ;; Disable server install prompts if npm isn't available
   (unless (executable-find "npm")
@@ -253,8 +246,7 @@
     ("C-c f R" . lsp-ui-peek-find-references)
     ([remap xref-find-definitions] . lsp-ui-peek-find-definitions)
     ([remap xref-find-references] . lsp-ui-peek-find-references)
-    :config
-    (setq lsp-ui-flycheck-enable t))
+    :config (setq lsp-ui-flycheck-enable t))
 
   (setq lsp-prefer-flymake nil)
   (setq lsp-file-watch-threshold 2000))
@@ -272,9 +264,7 @@
     "Load ccls before starting deferred LSP in a C-family buffer."
     (require 'ccls)
     (lsp-deferred))
-  :hook ((c-mode c-ts-mode
-          c++-mode c++-ts-mode
-          objc-mode objc-ts-mode) . ccls-start-lsp)
+  :hook ((c-mode c-ts-mode c++-mode c++-ts-mode objc-mode objc-ts-mode) . ccls-start-lsp)
   :bind
   ("C-c f m" . ccls-member-hierarchy)
   ("C-c f i" . ccls-inheritance-hierarchy))
@@ -286,10 +276,8 @@
 ;;================================================================================
 (use-package flycheck
   :ensure t
-  :init
-  (global-flycheck-mode)
-  :config
-  (setq flycheck-python-flake8-executable "flake8"))
+  :init (global-flycheck-mode)
+  :config (setq flycheck-python-flake8-executable "flake8"))
 
 
 ;;================================================================================
@@ -312,9 +300,7 @@
 ;;
 ;;================================================================================
 (use-package treesit
-  :if (and (>= emacs-major-version 30)
-           (treesit-available-p)
-           (fboundp 'treesit-language-available-p))
+  :if (and (>= emacs-major-version 30) (treesit-available-p) (fboundp 'treesit-language-available-p))
   :config
   (use-package treesit-auto
     :ensure t
@@ -335,13 +321,12 @@
   :bind
   ("C-c t" . vterm)
   ("C-c T" . vterm-other-window)
-  (:map vterm-mode-map
-        ("C-c C-k" . vterm-copy-mode)
-        ("C-c C-l" . vterm-clear)
-        ;; Send C-g to the program running in vterm
-        ("C-g" . vterm-send-C-g)
-        ;; Keep a way to do “real” Emacs quit:
-        ("C-c C-g" . keyboard-quit))
+  (:map
+   vterm-mode-map ("C-c C-k" . vterm-copy-mode) ("C-c C-l" . vterm-clear)
+   ;; Send C-g to the program running in vterm
+   ("C-g" . vterm-send-C-g)
+   ;; Keep a way to do “real” Emacs quit:
+   ("C-c C-g" . keyboard-quit))
   :commands (vterm vterm-other-window)
   :config
   (defun vterm-send-C-g ()
@@ -365,14 +350,11 @@
   ("C-c p b" . projectile-switch-to-buffer)
   ("C-c p e" . projectile-recentf)
   :config
-  (setq projectile-globally-ignored-files
-        (append projectile-globally-ignored-files
-                '(".DS_Store" ".dir-locals.el" ".pyc"))
-        projectile-globally-ignored-directories
-        (append projectile-globally-ignored-directories
-                '("build" "__pycache__" "Build"))
-        projectile-enable-caching t
-        projectile-completion-system 'default)
+  (setq
+   projectile-globally-ignored-files (append projectile-globally-ignored-files '(".DS_Store" ".dir-locals.el" ".pyc"))
+   projectile-globally-ignored-directories (append projectile-globally-ignored-directories '("build" "__pycache__" "Build"))
+   projectile-enable-caching t
+   projectile-completion-system 'default)
   (add-to-list 'projectile-other-file-alist '("C" "H" "hpp" "hxx"))
   (add-to-list 'projectile-other-file-alist '("H" "cpp" "cc" "cxx" "tpp"))
   (add-to-list 'projectile-other-file-alist '("tpp" "H" "hpp" "hxx"))
@@ -387,30 +369,28 @@
 ;;================================================================================
 (use-package vertico
   :ensure t
-  :init
-  (vertico-mode)
-  :custom
-  (vertico-cycle t))
+  :init (vertico-mode)
+  :custom (vertico-cycle t))
 
 (use-package vertico-directory
   :after vertico
   :ensure nil
   ;; More convenient directory navigation commands
-  :bind (:map vertico-map
-              ("RET" . vertico-directory-enter)
-              ("DEL" . vertico-directory-delete-char)
-              ("<right>" . vertico-directory-enter)
-              ("<left>" . vertico-directory-delete-char)
-              ("M-DEL" . vertico-directory-delete-word))
+  :bind
+  (:map
+   vertico-map
+   ("RET" . vertico-directory-enter)
+   ("DEL" . vertico-directory-delete-char)
+   ("<right>" . vertico-directory-enter)
+   ("<left>" . vertico-directory-delete-char)
+   ("M-DEL" . vertico-directory-delete-word))
   ;; Tidy shadowed file names
   :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
 
 (use-package vertico-quick
   :after vertico
   :ensure nil
-  :bind (:map vertico-map
-              ("C-i" . vertico-quick-insert)
-              ("C-o" . vertico-quick-exit)))
+  :bind (:map vertico-map ("C-i" . vertico-quick-insert) ("C-o" . vertico-quick-exit)))
 
 
 ;;================================================================================
@@ -421,9 +401,10 @@
 (use-package orderless
   :ensure t
   :init
-  (setq completion-styles '(orderless basic)
-        completion-category-defaults nil
-        completion-category-overrides '((file (styles partial-completion)))))
+  (setq
+   completion-styles '(orderless basic)
+   completion-category-defaults nil
+   completion-category-overrides '((file (styles partial-completion)))))
 
 
 ;;================================================================================
@@ -433,8 +414,7 @@
 ;;================================================================================
 ;; Persist history over Emacs restarts.
 (use-package savehist
-  :init
-  (savehist-mode))
+  :init (savehist-mode))
 
 
 ;;================================================================================
@@ -467,8 +447,7 @@
 (use-package consult-company
   :ensure t
   :after (consult company)
-  :config
-  (define-key company-mode-map [remap completion-at-point] #'consult-company))
+  :config (define-key company-mode-map [remap completion-at-point] #'consult-company))
 
 (use-package consult-lsp
   :ensure t
@@ -497,11 +476,11 @@
   :bind
   (("M-." . embark-act)
    ("M-," . embark-dwim)
-   :map embark-general-map
+   :map
+   embark-general-map
    ("C-s" . consult-line)
    ("C-c g" . embark-consult-git-grep))
-  :custom
-  (embark-help-key "?")
+  :custom (embark-help-key "?")
   :init
   ;; Optionally replace the key help with a completing-read interface
   (setq prefix-help-command #'embark-prefix-help-command)
@@ -510,17 +489,17 @@
     "Use consult-git-grep on target."
     (consult-git-grep nil target))
   ;; Hide the mode line of the Embark live/completions buffers
-  (add-to-list 'display-buffer-alist
-               '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
-                 nil
-                 (window-parameters (mode-line-format . none)))))
+  (add-to-list
+   'display-buffer-alist
+   '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+     nil
+     (window-parameters (mode-line-format . none)))))
 
 (use-package embark-consult
   :ensure t
   :after (embark consult)
   :demand t
-  :hook
-  (embark-collect-mode . consult-preview-at-point-mode))
+  :hook (embark-collect-mode . consult-preview-at-point-mode))
 
 
 ;;================================================================================
@@ -530,8 +509,7 @@
 ;;================================================================================
 (use-package marginalia
   :ensure t
-  :init
-  (marginalia-mode))
+  :init (marginalia-mode))
 
 
 ;;================================================================================
@@ -545,23 +523,25 @@
   ("M-;" . avy-goto-char-timer)
   ("M-j" . hydra-avy/body)
   :config
-  (defhydra hydra-avy (:exit t :hint nil)
-    "
+  (defhydra
+   hydra-avy
+   (:exit t :hint nil)
+   "
  Line^^       Region^^        Goto
 ----------------------------------------------------------
  [_y_] yank   [_Y_] yank      [_c_] timed char
  [_m_] move   [_M_] move      [_w_] word
  [_k_] kill   [_K_] kill      [_l_] line        [_L_] end of line"
-    ("c" avy-goto-char-timer)
-    ("w" avy-goto-word-1)
-    ("l" avy-goto-line)
-    ("L" avy-goto-end-of-line)
-    ("m" avy-move-line)
-    ("M" avy-move-region)
-    ("k" avy-kill-whole-line)
-    ("K" avy-kill-region)
-    ("y" avy-copy-line)
-    ("Y" avy-copy-region)))
+   ("c" avy-goto-char-timer)
+   ("w" avy-goto-word-1)
+   ("l" avy-goto-line)
+   ("L" avy-goto-end-of-line)
+   ("m" avy-move-line)
+   ("M" avy-move-region)
+   ("k" avy-kill-whole-line)
+   ("K" avy-kill-region)
+   ("y" avy-copy-line)
+   ("Y" avy-copy-region)))
 
 
 ;;================================================================================
@@ -572,8 +552,7 @@
 (use-package ace-window
   :ensure t
   :bind ("M-o" . ace-window)
-  :config
-  (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l)))
+  :config (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l)))
 
 
 ;;================================================================================
@@ -595,12 +574,12 @@
 ;; and
 ;; http://stackoverflow.com/questions/2357881/emacs-cant-get-buffer-offer-save-working
 (defun kill-this-buffer-volatile ()
-    "Kill current buffer, even if it has been modified.  But ask to save first."
-    (interactive)
-    (if (buffer-modified-p)
-    (if (y-or-n-p (format "Buffer %s modified; Do you want to save? " (buffer-name)))
-              (save-buffer)))
-    (kill-this-buffer))
+  "Kill current buffer, even if it has been modified.  But ask to save first."
+  (interactive)
+  (if (buffer-modified-p)
+      (if (y-or-n-p (format "Buffer %s modified; Do you want to save? " (buffer-name)))
+          (save-buffer)))
+  (kill-this-buffer))
 
 ;; set the hotkey
 (global-set-key (kbd "C-x C-k") 'kill-this-buffer-volatile)
@@ -619,8 +598,8 @@
 (add-to-list 'auto-mode-alist '("\\.geo\\'" . c++-mode))
 
 (use-package modern-cpp-font-lock
-    :ensure t
-    :hook (c++-mode . modern-c++-font-lock-mode))
+  :ensure t
+  :hook (c++-mode . modern-c++-font-lock-mode))
 
 
 ;;================================================================================
@@ -640,9 +619,7 @@
 (use-package fortran
   :init
   ;; Make Fortran indent at the level of the code. Not a fixed width.
-  (add-hook 'f90-mode-hook
-            (lambda ()
-              (setq fortran-comment-indent-style 'relative))))
+  (add-hook 'f90-mode-hook (lambda () (setq fortran-comment-indent-style 'relative))))
 
 
 ;;================================================================================
@@ -652,8 +629,7 @@
 ;;================================================================================
 (use-package tex
   :ensure auctex
-  :mode
-  ("\\.tex\\'" . LaTeX-mode)
+  :mode ("\\.tex\\'" . LaTeX-mode)
   :commands (latex-mode LaTeX-mode plain-tex-mode)
   :bind
   ("C-c %" . replace-newlines-with-percent-in-region)
@@ -666,9 +642,10 @@
   ("M-L {" . insert-left-right-brace)
   ("M-L [" . insert-left-right-bracket)
   :config
-  (add-to-list 'TeX-command-list
-               '("Make" "make" TeX-run-compile nil t
-                 :help "Compile with Makefile"))
+  (add-to-list
+   'TeX-command-list
+   '("Make" "make" TeX-run-compile nil t
+     :help "Compile with Makefile"))
 
   ;; function to replace all \n with %\n in a region. Useful for latex
   ;; when you are in the minipage environment.
@@ -678,51 +655,61 @@
     (save-restriction
       (narrow-to-region (point) (mark))
       (goto-char (point-min))
-      (while (search-forward "\n" nil t) (replace-match "%\n" nil t))))
+      (while (search-forward "\n" nil t)
+        (replace-match "%\n" nil t))))
 
   (defun insert-figure-reference ()
     "Insert a figure reference for LaTex."
     (interactive)
-    (insert "Figure\\,\\ref{fig:}") (backward-char 1))
+    (insert "Figure\\,\\ref{fig:}")
+    (backward-char 1))
 
   (defun insert-equation-reference ()
     "Insert an equation reference for LaTex."
     (interactive)
-    (insert "Equation\\,(\\ref{eq:})") (backward-char 2))
+    (insert "Equation\\,(\\ref{eq:})")
+    (backward-char 2))
 
   (defun insert-table-reference ()
     "Insert a table reference for LaTex."
     (interactive)
-    (insert "Table\\,\\ref{tab:}") (backward-char 1))
+    (insert "Table\\,\\ref{tab:}")
+    (backward-char 1))
 
   (defun insert-chapter-reference ()
     "Insert a chapter reference for LaTex."
     (interactive)
-    (insert "Chapter\\,\\ref{chap:}") (backward-char 1))
+    (insert "Chapter\\,\\ref{chap:}")
+    (backward-char 1))
 
   (defun insert-appendix-reference ()
     "Insert an appendix reference for LaTex."
     (interactive)
-    (insert "Appendix\\,\\ref{app:}") (backward-char 1))
+    (insert "Appendix\\,\\ref{app:}")
+    (backward-char 1))
 
   (defun insert-left-right-paren ()
     "Insert a left right paren for LaTex math mode."
     (interactive)
-    (insert "\\left( \\right)") (backward-char 8))
+    (insert "\\left( \\right)")
+    (backward-char 8))
 
   (defun insert-left-right-brace ()
     "Insert a left right brace for LaTex math mode."
     (interactive)
-    (insert "\\left\\{ \\right\\}") (backward-char 9))
+    (insert "\\left\\{ \\right\\}")
+    (backward-char 9))
 
   (defun insert-left-right-bracket ()
     "Insert a left right bracket for LaTex math mode."
     (interactive)
-    (insert "\\left[ \\right]") (backward-char 8))
+    (insert "\\left[ \\right]")
+    (backward-char 8))
 
-  (setq TeX-auto-save t
-        TeX-newline-function 'reindent-then-newline-and-indent
-        TeX-parse-self t))
+  (setq
+   TeX-auto-save t
+   TeX-newline-function 'reindent-then-newline-and-indent
+   TeX-parse-self t))
 
 (use-package bibtex
   :mode ("\\.bib\\'" . bibtex-mode))
@@ -738,15 +725,15 @@
   (let ((spell-checker-found nil))
     (cond
      ((executable-find "hunspell")
-      (setenv
-       "DICPATH"
-       (concat (getenv "HOME") "/.local/share/hunspell/dicts"))
-      (setq ispell-program-name "hunspell"
-            ispell-dictionary "en_US")
+      (setenv "DICPATH" (concat (getenv "HOME") "/.local/share/hunspell/dicts"))
+      (setq
+       ispell-program-name "hunspell"
+       ispell-dictionary "en_US")
       (setq spell-checker-found t))
      ((executable-find "aspell")
-      (setq ispell-program-name "aspell"
-            ispell-dictionary "en_US")
+      (setq
+       ispell-program-name "aspell"
+       ispell-dictionary "en_US")
       (setq spell-checker-found t)))
 
     (if spell-checker-found
@@ -758,7 +745,10 @@
       "Binding to switch between dictionaries."
       (interactive)
       (let* ((dic ispell-current-dictionary)
-             (change (if (string= dic "francais") "en_US" "francais")))
+             (change
+              (if (string= dic "francais")
+                  "en_US"
+                "francais")))
         (ispell-change-dictionary change)
         (message "Dictionary switched from %s to %s" dic change)))
 
@@ -768,9 +758,11 @@
         :config
         (use-package flyspell-correct
           :ensure t
-          :bind (:map flyspell-mode-map
-                      ("C-." . flyspell-correct-at-point)
-                      ("C-;" . flyspell-correct-wrapper)))
+          :bind
+          (:map
+           flyspell-mode-map
+           ("C-." . flyspell-correct-at-point)
+           ("C-;" . flyspell-correct-wrapper)))
 
         ;; No spell check for code snippets in Markdown
         (defun flyspell-verify-text-word ()
@@ -797,14 +789,14 @@
   :init
   (load-theme 'zenburn t)
   (zenburn-with-color-variables
-    (custom-theme-set-faces
-     'zenburn
-     `(tty-menu-enabled-face
-       ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1 :weight normal))))
-     `(tty-menu-disabled-face
-       ((t (:foreground ,zenburn-green :background ,zenburn-bg+1))))
-     `(tty-menu-selected-face
-       ((t (:foreground ,zenburn-yellow :background ,zenburn-bg+3)))))))
+   (custom-theme-set-faces 'zenburn
+                           `(tty-menu-enabled-face
+                             ((t
+                               (:foreground ,zenburn-fg :background ,zenburn-bg+1 :weight normal))))
+                           `(tty-menu-disabled-face
+                             ((t (:foreground ,zenburn-green :background ,zenburn-bg+1))))
+                           `(tty-menu-selected-face
+                             ((t (:foreground ,zenburn-yellow :background ,zenburn-bg+3)))))))
 
 
 ;;================================================================================
@@ -814,8 +806,7 @@
 ;;================================================================================
 (use-package minions
   :ensure t
-  :config
-  (minions-mode 1))
+  :config (minions-mode 1))
 
 (use-package doom-modeline
   :ensure t
@@ -831,10 +822,8 @@
 ;;================================================================================
 (use-package anzu
   :ensure t
-  :bind
-  ("M-%" . anzu-query-replace)
-  :config
-  (global-anzu-mode 1))
+  :bind ("M-%" . anzu-query-replace)
+  :config (global-anzu-mode 1))
 
 
 ;;================================================================================
@@ -849,14 +838,14 @@
   (let ((font-marker-file (expand-file-name ".all-the-icons-installed" user-emacs-directory)))
     (unless (file-exists-p font-marker-file)
       (all-the-icons-install-fonts t)
-      (with-temp-buffer (write-file font-marker-file)))))
+      (with-temp-buffer
+        (write-file font-marker-file)))))
 
 (use-package all-the-icons-completion
   :ensure t
   :after all-the-icons
   :if (display-graphic-p)
-  :config
-  (all-the-icons-completion-mode))
+  :config (all-the-icons-completion-mode))
 
 
 ;;================================================================================
@@ -886,8 +875,7 @@
 ;;
 ;;================================================================================
 (use-package org
-  :bind
-  ("C-c a" . org-agenda)
+  :bind ("C-c a" . org-agenda)
   :init
   (setq org-startup-truncated nil)
   (setq org-log-done 'note)
@@ -931,8 +919,11 @@
   :ensure t
   :config
   (pyvenv-tracking-mode 1)
-  (add-hook 'pyvenv-post-activate-hooks
-            (lambda () (when (bound-and-true-p lsp-mode) (lsp-restart-workspace)))))
+  (add-hook
+   'pyvenv-post-activate-hooks
+   (lambda ()
+     (when (bound-and-true-p lsp-mode)
+       (lsp-restart-workspace)))))
 
 ;;================================================================================
 ;;
@@ -941,8 +932,7 @@
 ;;================================================================================
 (use-package magit
   :ensure t
-  :bind
-  ("M-m" . magit-status))
+  :bind ("M-m" . magit-status))
 
 
 ;;================================================================================
@@ -976,8 +966,7 @@
 ;;================================================================================
 (use-package rainbow-delimiters
   :ensure t
-  :init
-  (add-hook 'prog-mode-hook #'rainbow-delimiters-mode))
+  :init (add-hook 'prog-mode-hook #'rainbow-delimiters-mode))
 
 
 ;;================================================================================
@@ -1001,9 +990,7 @@
   :init
   (show-smartparens-global-mode t)
   (smartparens-global-mode t)
-  :config
-  (sp-with-modes '(html-mode sgml-mode nxml-mode web-mode)
-    (sp-local-pair "<" ">"))
+  :config (sp-with-modes '(html-mode sgml-mode nxml-mode web-mode) (sp-local-pair "<" ">"))
 
   (use-package smartparens-config))
 
@@ -1016,22 +1003,17 @@
 (use-package ediff
   :init
   ;; Customize the colors of the non-current changes
-  (add-hook 'ediff-load-hook
-            (lambda ()
-              (setq ediff-split-window-function 'split-window-horizontally)
-              (setq ediff-merge-split-window-function 'split-window-horizontally)
-              (set-face-background
-               ediff-odd-diff-face-A "dim gray")
-              (set-face-background
-               ediff-even-diff-face-A "dim gray")
-              (set-face-background
-               ediff-odd-diff-face-B "dim gray")
-              (set-face-background
-               ediff-even-diff-face-B "dim gray")
-              (set-face-background
-               ediff-odd-diff-face-C "dim gray")
-              (set-face-background
-               ediff-even-diff-face-C "dim gray"))))
+  (add-hook
+   'ediff-load-hook
+   (lambda ()
+     (setq ediff-split-window-function 'split-window-horizontally)
+     (setq ediff-merge-split-window-function 'split-window-horizontally)
+     (set-face-background ediff-odd-diff-face-A "dim gray")
+     (set-face-background ediff-even-diff-face-A "dim gray")
+     (set-face-background ediff-odd-diff-face-B "dim gray")
+     (set-face-background ediff-even-diff-face-B "dim gray")
+     (set-face-background ediff-odd-diff-face-C "dim gray")
+     (set-face-background ediff-even-diff-face-C "dim gray"))))
 
 
 ;;================================================================================
@@ -1084,12 +1066,10 @@
    '(emms-playlist-track-face ((t (:inherit default))))
    '(emms-stream-name-face ((t (:inherit emms-browser-artist-face))))
    '(emms-stream-url-face ((t (:inherit default)))))
-  :config
-  (emms-all)
+  :config (emms-all)
 
   (emms-default-players)
-  (define-emms-simple-player flac123 '(file)
-    "\\.flac\\'" "flac123")
+  (define-emms-simple-player flac123 '(file) "\\.flac\\'" "flac123")
   (add-to-list 'emms-player-list emms-player-flac123)
 
   ;; use GNU find on OSX (brew install findutils)
@@ -1101,20 +1081,23 @@
   (require 'emms-info-libtag)
   (setq emms-info-functions '(emms-info-libtag))
 
-  (setq emms-source-file-default-directory music-directory
-        emms-playlist-buffer-name "*Music Playlist*"
-        emms-playlist-default-major-mode 'emms-playlist-mode
-        emms-show-format "♪ %s"
-        emms-browser-default-covers (list (concat (file-name-as-directory music-directory) "cover_small.jpg")
-                                          (concat (file-name-as-directory music-directory) "cover_med.jpg")
-                                          nil)
-        emms-browser-info-artist-format "%i● %n"
-        emms-browser-info-album-format "%i◎%cS%n"
-        emms-browser-info-genre-format "%i● %n"
-        emms-browser-info-title-format "%i♪ %T. %n"
-        emms-browser-playlist-info-artist-format emms-browser-info-artist-format
-        emms-browser-playlist-info-album-format emms-browser-info-album-format
-        emms-browser-playlist-info-title-format emms-browser-info-title-format))
+  (setq
+   emms-source-file-default-directory music-directory
+   emms-playlist-buffer-name "*Music Playlist*"
+   emms-playlist-default-major-mode 'emms-playlist-mode
+   emms-show-format "♪ %s"
+   emms-browser-default-covers
+   (list
+    (concat (file-name-as-directory music-directory) "cover_small.jpg")
+    (concat (file-name-as-directory music-directory) "cover_med.jpg")
+    nil)
+   emms-browser-info-artist-format "%i● %n"
+   emms-browser-info-album-format "%i◎%cS%n"
+   emms-browser-info-genre-format "%i● %n"
+   emms-browser-info-title-format "%i♪ %T. %n"
+   emms-browser-playlist-info-artist-format emms-browser-info-artist-format
+   emms-browser-playlist-info-album-format emms-browser-info-album-format
+   emms-browser-playlist-info-title-format emms-browser-info-title-format))
 
 (use-package pianobar
   :ensure t
@@ -1125,8 +1108,7 @@
   ("C-c b q" . pianobar-quit)
   ("C-c b s" . pianobar-change-station)
   ("C-c b t" . pianobar-ban-current-song)
-  :config
-  (setq pianobar-config t))
+  :config (setq pianobar-config t))
 
 
 ;;================================================================================
@@ -1136,11 +1118,8 @@
 ;;================================================================================
 (use-package elfeed
   :ensure t
-  :bind
-  ("C-x w" . elfeed)
-  :config
-  (setq elfeed-feeds
-        '(("http://rss.rtbf.be/media/rss/audio/c21-class_recent.xml" podcast))))
+  :bind ("C-x w" . elfeed)
+  :config (setq elfeed-feeds '(("http://rss.rtbf.be/media/rss/audio/c21-class_recent.xml" podcast))))
 
 
 ;;================================================================================
@@ -1157,11 +1136,10 @@
           (wnd (current-window-configuration)))
       (if (<= (length files) 2)
           (let ((file1 (car files))
-                (file2 (if (cdr files)
-                           (cadr files)
-                         (read-file-name
-                          "file: "
-                          (dired-dwim-target-directory)))))
+                (file2
+                 (if (cdr files)
+                     (cadr files)
+                   (read-file-name "file: " (dired-dwim-target-directory)))))
             (if (file-newer-than-file-p file1 file2)
                 (ediff-files file2 file1)
               (ediff-files file1 file2))
@@ -1204,7 +1182,8 @@
    ("C-v" . hydra-move/scroll-up-command)
    ("M-v" . hydra-move/scroll-down-command)
    ("C-l" . hydra-move/recenter-top-bottom)
-   :map minibuffer-local-map
+   :map
+   minibuffer-local-map
    ("C-n" . next-line)
    ("C-p" . previous-line)
    ("C-f" . forward-char)
@@ -1216,26 +1195,30 @@
    ("C-l" . recenter-top-bottom))
   :config
 
-  (defhydra hydra-yank-pop ()
-    "yank"
-    ("C-y" yank nil)
-    ("M-y" yank-pop nil)
-    ("y" (consult-yank-pop 1) "next")
-    ("Y" (consult-yank-pop -1) "prev")
-    ("l" consult-yank-replace "list" :color blue))
+  (defhydra
+   hydra-yank-pop
+   ()
+   "yank"
+   ("C-y" yank nil)
+   ("M-y" yank-pop nil)
+   ("y" (consult-yank-pop 1) "next")
+   ("Y" (consult-yank-pop -1) "prev")
+   ("l" consult-yank-replace "list" :color blue))
 
-  (defhydra hydra-move ()
-    "move"
-    ("n" next-line)
-    ("p" previous-line)
-    ("f" forward-char)
-    ("b" backward-char)
-    ("a" beginning-of-line)
-    ("e" move-end-of-line)
-    ("v" scroll-up-command)
-    ("V" scroll-down-command)
-    ("l" recenter-top-bottom)
-    ("." avy-goto-char-timer :color blue)))
+  (defhydra
+   hydra-move
+   ()
+   "move"
+   ("n" next-line)
+   ("p" previous-line)
+   ("f" forward-char)
+   ("b" backward-char)
+   ("a" beginning-of-line)
+   ("e" move-end-of-line)
+   ("v" scroll-up-command)
+   ("V" scroll-down-command)
+   ("l" recenter-top-bottom)
+   ("." avy-goto-char-timer :color blue)))
 
 
 ;;================================================================================
@@ -1256,19 +1239,21 @@
   (define-key gptel-prefix-map (kbd "g") #'gptel-menu)
   :config
   (gptel-make-openai
-      "NVIDIA Inference"
-    :host "inference-api.nvidia.com"
-    :endpoint "/v1/chat/completions"
-    :key (lambda () (getenv "INFERENCE_API_KEY"))
-    :models '(aws/anthropic/claude-opus-4-5))
-  (gptel-make-ollama "Ollama"
-    :host "localhost:11434"
-    :stream t
-    :models '(deepseek-r1:14b llama3.2 mistral-small:latest))
+   "NVIDIA Inference"
+   :host "inference-api.nvidia.com"
+   :endpoint "/v1/chat/completions"
+   :key (lambda () (getenv "INFERENCE_API_KEY"))
+   :models '(aws/anthropic/claude-opus-4-5))
+  (gptel-make-ollama
+   "Ollama"
+   :host "localhost:11434"
+   :stream t
+   :models '(deepseek-r1:14b llama3.2 mistral-small:latest))
   (gptel-make-gh-copilot "Copilot")
-  (setq gptel-backend (gptel-get-backend "NVIDIA Inference")
-        gptel-model   'aws/anthropic/claude-opus-4-5
-        gptel-default-mode 'org-mode))
+  (setq
+   gptel-backend (gptel-get-backend "NVIDIA Inference")
+   gptel-model 'aws/anthropic/claude-opus-4-5
+   gptel-default-mode 'org-mode))
 
 
 ;;================================================================================
@@ -1292,9 +1277,7 @@
 ;;
 ;;================================================================================
 (use-package prog-mode
-  :bind
-  (:map prog-mode-map
-        ("RET" . newline-and-indent)))
+  :bind (:map prog-mode-map ("RET" . newline-and-indent)))
 
 
 ;;================================================================================
