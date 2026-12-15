@@ -157,7 +157,8 @@
       (setq-local company-backends
                   '((company-shell company-shell-env company-capf
                                    company-files company-dabbrev))))
-    :hook ((sh-mode shell-mode eshell-mode fish-mode) . my-company-shell-backends))
+    :hook ((sh-mode bash-ts-mode shell-mode eshell-mode fish-mode)
+           . my-company-shell-backends))
 
   (setq company-show-numbers t)
   (global-company-mode))
