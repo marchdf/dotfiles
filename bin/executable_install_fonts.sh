@@ -12,6 +12,7 @@ version='3.4.0'
 fonts_dir="${HOME}/.local/share/fonts"
 
 mkdir -p "${fonts_dir}"
+fonts_installed=false
 
 for font in "${fonts[@]}"; do
     if compgen -G "${fonts_dir}/${font}*NerdFont*-Regular.?tf" >/dev/null; then
@@ -24,8 +25,10 @@ for font in "${fonts[@]}"; do
     wget "${download_url}"
     unzip -o "${zip_file}" -d "${fonts_dir}"
     rm "${zip_file}"
+    fonts_installed=true
 done
 
-find "${fonts_dir}" -name '*Windows Compatible*' -delete
-
-fc-cache -fv
+if [[ "${fonts_installed}" == true ]]; then
+    find "${fonts_dir}" -name '*Windows Compatible*' -delete
+    fc-cache -f "${fonts_dir}"
+fi
