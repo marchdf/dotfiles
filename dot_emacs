@@ -54,10 +54,13 @@
 ;;Disable suspend shortcut
 (global-unset-key (kbd "C-z"))
 
-;; Backup. A lot.
+;; Keep the latest 20 numbered backups per file, including files tracked by VC.
+;; Excess versions are trimmed when a new backup is made.
 (setq backup-directory-alist '(("." . "~/.emacs.d/backups")))
-(setq delete-old-versions -1)
 (setq version-control t)
+(setq delete-old-versions t)
+(setq kept-new-versions 20)
+(setq kept-old-versions 0)
 (setq vc-make-backup-files t)
 (setq auto-save-file-name-transforms '((".*" "~/.emacs.d/auto-save-list/" t)))
 
