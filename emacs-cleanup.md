@@ -88,13 +88,16 @@ Agreed scope as of October 14, 2026. Implementation has not started.
     completion elsewhere. Keep Company and consult-company. Completion candidates
     may change; document the final backend lists in the commit.
 
-16. **Clean naming, duplicates, and regexes.** Consistently prefix personal
-   functions, replacing the current mix of `my-`, `fd-`, and unprefixed names, and
-   update their references. Use idiomatic zero-argument function definitions, including
-   `emacs-reloaded`. Remove duplicate keybindings, consolidate tracked EMMS face settings,
-   and escape literal dots in LSP ignore patterns.
-    Do not edit the live, untracked `custom.el`; distinguish source cleanup from
-    existing local Customize state.
+16. **Clean naming, duplicates, and regexes.** Use descriptive, unprefixed
+    names for personal functions and state, replacing the current mix of `my-`,
+    `my/`, `fd-`, and package-prefixed helpers, and update their references. Check
+    for existing definitions before choosing names. Prefer Emacs's built-in
+    `unfill-paragraph` when available and retain a guarded fallback for older
+    versions. Use idiomatic zero-argument function definitions, including
+    `emacs-reloaded`. Remove duplicate keybindings, consolidate tracked EMMS face
+    settings, and escape literal dots in LSP ignore patterns. Do not edit the
+    live, untracked `custom.el`; distinguish source cleanup from existing local
+    Customize state.
 
 17. **Bound backup retention to the latest 20 versions per file.** Set
     `version-control` to `t`, `delete-old-versions` to `t`,
@@ -123,12 +126,39 @@ Agreed scope as of October 14, 2026. Implementation has not started.
     corrections for a previous misspelling instead of automatically correcting
     it. Preserve `C-,` for the next spelling error and `M-$` for `ispell-word`.
 
-20. **Make hook function references consistent.** Use `#'` for function
-   references passed to hook APIs, including anonymous functions where it is
-   semantically important. Update existing quoted named-function references for
-   consistency; preserve hook behavior.
+20. **Make named hook function references consistent.** Use `#'` for named
+    function references passed to hook APIs. Leave anonymous lambdas and
+    `use-package :hook` declarations in their existing syntax. This is a notation
+    cleanup; preserve hook behavior.
 
-20. **Ghostel.** think about using ghostel instead of vterm
+21. **Fix Hunspell apostrophe handling.** Task 7 selects `en_US` through Emacs
+    and removes forced dictionary arguments, but the installed dictionary's
+    auto-detected word rules still omit apostrophes. A focused check confirms
+    that `ispell-get-word` extracts `doesn` from `doesn't`, so Flyspell checks a
+    fragment instead of the complete contraction. Configure English word
+    recognition to include both straight (`'`) and curly (`’`, U+2019)
+    apostrophes while preserving French/English switching and the Aspell
+    fallback. Keep this in the Emacs configuration rather than editing downloaded
+    dictionary files. Verify whole-word extraction and actual spell-checker
+    acceptance for `doesn't` and `doesn’t`, and test French contractions where
+    the French dictionary is available. Do not add word fragments to the personal
+    dictionary to hide the issue.
+
+22. **Ghostel.** Consider using Ghostel instead of vterm; evaluate separately
+    before deciding on a replacement.
+
+23. **Use `:custom` consistently for package user options.** Audit existing
+    assignments and selectively move ordinary, documented `defcustom` options
+    into their package's `:custom` section. This honors custom setter functions;
+    do not mechanically convert every `setq`. Keep mode activation and setup
+    calls in `:config`, settings required before loading in `:init` or early-init
+    as appropriate, internal state and buffer-local assignments in `setq` or
+    `setq-local`, and list extensions in the appropriate setup code. Check each
+    option's setter, initialization timing, dependencies, and any duplicate
+    setting in the loaded `custom.el` before moving it. Preserve existing
+    behavior and deferred loading; do not edit the live `custom.el`. Validate
+    the migrated options in an isolated session, including options with setters.
+    Keep this migration in its own reviewable commit.
 
 ## Package decisions
 
