@@ -71,18 +71,18 @@
 (setq native-comp-async-report-warnings-errors 'silent)
 
 ;; Version and arch specific package directory and native-comp cache
-(defvar my-arch (string-trim (shell-command-to-string "uname -m"))
+(defvar arch (string-trim (shell-command-to-string "uname -m"))
   "Current machine architecture (e.g., x86_64, aarch64).")
 
 (when (and (boundp 'native-comp-eln-load-path)
            (fboundp 'native-comp-available-p)
            (native-comp-available-p))
   (setcar native-comp-eln-load-path
-          (expand-file-name (format "eln-cache-%s-%s/" emacs-version my-arch)
+          (expand-file-name (format "eln-cache-%s-%s/" emacs-version arch)
                             user-emacs-directory)))
 
 (setq package-user-dir
-      (expand-file-name (format "elpa-%s-%s" emacs-version my-arch)
+      (expand-file-name (format "elpa-%s-%s" emacs-version arch)
                         user-emacs-directory))
 
 ;;================================================================================
@@ -151,14 +151,14 @@
     :ensure t
     :defer t
     :init
-    (defun my-company-shell-backends ()
+    (defun company-shell-backends ()
       "Use shell-aware Company backends in shell buffers."
       (require 'company-shell)
       (setq-local company-backends
                   '((company-shell company-shell-env company-capf
                                    company-files company-dabbrev))))
     :hook ((sh-mode bash-ts-mode shell-mode eshell-mode fish-mode)
-           . my-company-shell-backends))
+           . company-shell-backends))
 
   (setq company-show-numbers t)
   (global-company-mode))
@@ -202,9 +202,9 @@
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]PeleCGoldFiles\\'")
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]tmp_build_dir\\'")
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]spack-build-.+\\'")
-  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\].spack-env\\'")
-  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\].cache\\'")
-  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]kynema-manager/.tmp\\'")
+  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]\\.spack-env\\'")
+  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]\\.cache\\'")
+  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]kynema-manager/\\.tmp\\'")
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]kynema-manager/configs\\'")
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]kynema-manager/docs\\'")
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]kynema-manager/env-templates\\'")
@@ -221,21 +221,21 @@
   ;; https://emacs-lsp.github.io/lsp-mode/page/performance/
   ;; https://bling.github.io/blog/2016/01/18/why-are-you-changing-gc-cons-threshold/
   (setq gc-cons-threshold 100000000)
-  (defvar my-minibuffer-gc-cons-threshold-stack nil
+  (defvar minibuffer-gc-cons-threshold-stack nil
     "Saved GC thresholds for active minibuffers.")
 
-  (defun my-minibuffer-gc-setup ()
+  (defun minibuffer-gc-setup ()
     "Raise the GC threshold while a minibuffer is active."
-    (push gc-cons-threshold my-minibuffer-gc-cons-threshold-stack)
+    (push gc-cons-threshold minibuffer-gc-cons-threshold-stack)
     (setq gc-cons-threshold most-positive-fixnum))
 
-  (defun my-minibuffer-gc-exit ()
+  (defun minibuffer-gc-exit ()
     "Restore the GC threshold saved for the exiting minibuffer."
-    (when my-minibuffer-gc-cons-threshold-stack
-      (setq gc-cons-threshold (pop my-minibuffer-gc-cons-threshold-stack))))
+    (when minibuffer-gc-cons-threshold-stack
+      (setq gc-cons-threshold (pop minibuffer-gc-cons-threshold-stack))))
 
-  (add-hook 'minibuffer-setup-hook #'my-minibuffer-gc-setup)
-  (add-hook 'minibuffer-exit-hook #'my-minibuffer-gc-exit)
+  (add-hook 'minibuffer-setup-hook #'minibuffer-gc-setup)
+  (add-hook 'minibuffer-exit-hook #'minibuffer-gc-exit)
 
   ;; Increase the amount of data which Emacs reads from the process
   (setq read-process-output-max (* 1024 1024)) ;; 1mb
@@ -265,13 +265,13 @@
   :ensure t
   :defer t
   :init
-  (defun my-ccls-start-lsp ()
+  (defun ccls-start-lsp ()
     "Load ccls before starting deferred LSP in a C-family buffer."
     (require 'ccls)
     (lsp-deferred))
   :hook ((c-mode c-ts-mode
           c++-mode c++-ts-mode
-          objc-mode objc-ts-mode) . my-ccls-start-lsp)
+          objc-mode objc-ts-mode) . ccls-start-lsp)
   :bind
   ("C-c f m" . ccls-member-hierarchy)
   ("C-c f i" . ccls-inheritance-hierarchy))
@@ -322,12 +322,12 @@
         ("C-c C-k" . vterm-copy-mode)
         ("C-c C-l" . vterm-clear)
         ;; Send C-g to the program running in vterm
-        ("C-g" . my/vterm-send-C-g)
+        ("C-g" . vterm-send-C-g)
         ;; Keep a way to do “real” Emacs quit:
         ("C-c C-g" . keyboard-quit))
   :commands (vterm vterm-other-window)
   :config
-  (defun my/vterm-send-C-g ()
+  (defun vterm-send-C-g ()
     "Send C-g to the program in vterm instead of quitting Emacs."
     (interactive)
     (vterm-send-key "g" nil nil t)))
@@ -737,7 +737,7 @@
       (message "No spell checker found (hunspell/aspell), disabling flyspell"))
 
     ;; Switch dictionaries
-    (defun fd-switch-dictionary()
+    (defun switch-dictionary ()
       "Binding to switch between dictionaries."
       (interactive)
       (let* ((dic ispell-current-dictionary)
@@ -756,12 +756,12 @@
           )
 
         ;; No spell check for code snippets in Markdown
-        (defun flyspell-generic-textmode-verify ()
+        (defun flyspell-verify-text-word ()
           "Used for `flyspell-generic-check-word-predicate' in text modes."
           ;; (point) is next char after the word. Must check one char before.
           (let ((f (get-text-property (- (point) 1) 'face)))
             (not (memq f '(markdown-pre-face)))))
-        (setq flyspell-generic-check-word-predicate 'flyspell-generic-textmode-verify)
+        (setq flyspell-generic-check-word-predicate 'flyspell-verify-text-word)
 
         (add-hook 'text-mode-hook #'flyspell-mode)
         (add-hook 'org-mode-hook #'flyspell-mode)
@@ -1036,16 +1036,16 @@
 ;; Uses EMMS (which requires mp3info and vorbis-tools)
 ;;
 ;;================================================================================
-(defvar my-music-directory "~/my_music")
+(defvar music-directory "~/my_music")
 
-(defun my-music-layout ()
+(defun music-layout ()
   "Show the EMMS browser in a single-window layout."
   (interactive)
   (require 'emms)
   (delete-other-windows)
   (emms-smart-browse))
 
-(global-set-key (kbd "C-c m") #'my-music-layout)
+(global-set-key (kbd "C-c m") #'music-layout)
 
 (use-package emms
   :ensure t
@@ -1056,6 +1056,17 @@
   ("C-c e q" . emms-stop)
   ("C-c e n" . emms-next)
   ("C-c e t" . emms-previous)
+  :init
+  (custom-set-faces
+   '(emms-browser-album-face ((t (:inherit font-lock-variable-name-face))))
+   '(emms-browser-artist-face ((t (:inherit font-lock-function-name-face))))
+   '(emms-browser-composer-face ((t (:inherit emms-browser-artist-face))))
+   '(emms-browser-performer-face ((t (:inherit emms-browser-artist-face))))
+   '(emms-browser-track-face ((t (:inherit default))))
+   '(emms-playlist-selected-face ((t (:inherit font-lock-string-face))))
+   '(emms-playlist-track-face ((t (:inherit default))))
+   '(emms-stream-name-face ((t (:inherit emms-browser-artist-face))))
+   '(emms-stream-url-face ((t (:inherit default)))))
   :config
   (emms-all)
 
@@ -1073,12 +1084,12 @@
   (require 'emms-info-libtag)
   (setq emms-info-functions '(emms-info-libtag))
 
-  (setq emms-source-file-default-directory my-music-directory
+  (setq emms-source-file-default-directory music-directory
         emms-playlist-buffer-name "*Music Playlist*"
         emms-playlist-default-major-mode 'emms-playlist-mode
         emms-show-format "♪ %s"
-        emms-browser-default-covers (list (concat (file-name-as-directory my-music-directory) "cover_small.jpg")
-                                          (concat (file-name-as-directory my-music-directory) "cover_med.jpg")
+        emms-browser-default-covers (list (concat (file-name-as-directory music-directory) "cover_small.jpg")
+                                          (concat (file-name-as-directory music-directory) "cover_med.jpg")
                                           nil)
         emms-browser-info-artist-format "%i● %n"
         emms-browser-info-album-format "%i◎%cS%n"
@@ -1182,8 +1193,6 @@
    ("C-f" . forward-char)
    ("C-b" . backward-char)
    ("C-a" . beginning-of-line)
-   ("C-a" . beginning-of-line)
-   ("C-a" . beginning-of-line)
    ("C-e" . move-end-of-line)
    ("C-v" . scroll-up-command)
    ("M-v" . scroll-down-command)
@@ -1251,12 +1260,14 @@
 ;;
 ;;================================================================================
 
-;; Stefan Monnier <foo at acm.org>. It is the opposite of fill-paragraph (M-q)
-(defun unfill-paragraph ()
-  "Take a multi-line paragraph and make it into a single line of text."
-  (interactive)
-  (let ((fill-column (point-max)))
-    (fill-paragraph nil)))
+;; Prefer the built-in command, with a fallback for older Emacs versions.
+(unless (fboundp 'unfill-paragraph)
+  ;; Stefan Monnier <foo at acm.org>. Opposite of fill-paragraph (M-q).
+  (defun unfill-paragraph ()
+    "Take a multi-line paragraph and make it into a single line of text."
+    (interactive)
+    (let ((fill-column (point-max)))
+      (fill-paragraph nil))))
 
 ;;================================================================================
 ;;
@@ -1275,27 +1286,13 @@
 ;;
 ;;================================================================================
 (defconst animate-n-steps 0)
-(defun emacs-reloaded()
+(defun emacs-reloaded ()
   "Custom startup message."
   (animate-string (concat";;Initialization successful. Greetings, Commander, and welcome to a world of pain: "
                          (substring (emacs-version) 0 15))
                   0 0)
   (newline-and-indent) (newline-and-indent))
 (add-hook 'after-init-hook 'emacs-reloaded)
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(emms-browser-album-face ((t (:inherit font-lock-variable-name-face))))
- '(emms-browser-artist-face ((t (:inherit font-lock-function-name-face))))
- '(emms-browser-composer-face ((t (:inherit emms-browser-artist-face))))
- '(emms-browser-performer-face ((t (:inherit emms-browser-artist-face))))
- '(emms-browser-track-face ((t (:inherit default))))
- '(emms-playlist-selected-face ((t (:inherit font-lock-string-face))))
- '(emms-playlist-track-face ((t (:inherit default))))
- '(emms-stream-name-face ((t (:inherit emms-browser-artist-face))))
- '(emms-stream-url-face ((t (:inherit default)))))
 
 
 ;;================================================================================
@@ -1305,31 +1302,30 @@
 ;;================================================================================
 ;; If a global-set-key didn't work because it was overwritten by a major mode,
 ;; add it here. (from http://stackoverflow.com/questions/683425/globally-override-key-binding-in-emacs)
-(defvar my-keys-minor-mode-map
+(defvar keys-minor-mode-map
   (let ((map (make-sparse-keymap)))
     (define-key map (kbd "C-M-i") 'indent-region)
     (define-key map (kbd "C-c C-z") 'comment-region)
     (define-key map (kbd "M-R") 'kill-rectangle)
     (define-key map (kbd "M-r") 'yank-rectangle)
     (define-key map (kbd "M-k") 'kill-whole-line)
-    (define-key map (kbd "C-c C-z") 'comment-region)
     (define-key map (kbd "C-c M-z") 'uncomment-region)
     map)
-  "Keymap my-keys-minor-mode.")
+  "Keymap keys-minor-mode.")
 
-(define-minor-mode my-keys-minor-mode
+(define-minor-mode keys-minor-mode
   "A minor mode so that my key settings override annoying major modes."
   :init-value t
-  :lighter " my-keys")
+  :lighter " keys")
 
-(my-keys-minor-mode 1)
+(keys-minor-mode 1)
 
 ;; Turn off the custom mode in the minibuffer
-(defun my-minibuffer-disable-keys ()
+(defun minibuffer-disable-keys ()
   "Turn off my keymap in the minibuffer."
-  (my-keys-minor-mode 0))
+  (keys-minor-mode 0))
 
-(add-hook 'minibuffer-setup-hook #'my-minibuffer-disable-keys)
+(add-hook 'minibuffer-setup-hook #'minibuffer-disable-keys)
 
 (provide '.emacs)
 ;;; .emacs ends here
