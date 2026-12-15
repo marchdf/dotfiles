@@ -722,6 +722,16 @@
 ;;================================================================================
 (use-package ispell
   :config
+  (add-to-list
+   'ispell-local-dictionary-alist
+   `("en_US"
+     "[[:alpha:]]"
+     "[^[:alpha:]]"
+     ,(encode-coding-string "[0-9'’]" 'utf-8)
+     t
+     ("-d" "en_US")
+     nil
+     utf-8))
   (let ((spell-checker-found nil))
     (cond
      ((executable-find "hunspell")
