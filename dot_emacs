@@ -911,7 +911,7 @@
 ;;================================================================================
 (use-package python)
 ;; add this to autoformat before saving:
-;;  :hook ((python-mode . (lambda () (add-hook 'before-save-hook 'lsp-format-buffer nil 'local)))))
+;;  :hook ((python-mode . (lambda () (add-hook 'before-save-hook #'lsp-format-buffer nil 'local)))))
 
 (use-package pyvenv
   :ensure t
@@ -963,7 +963,7 @@
 (use-package rainbow-delimiters
   :ensure t
   :init
-  (add-hook 'prog-mode-hook 'rainbow-delimiters-mode))
+  (add-hook 'prog-mode-hook #'rainbow-delimiters-mode))
 
 
 ;;================================================================================
@@ -1292,7 +1292,7 @@
   "Custom startup message."
   (message ";;Initialization successful. Greetings, Commander, and welcome to a world of pain: %s"
            (substring (emacs-version) 0 15)))
-(add-hook 'after-init-hook 'emacs-reloaded)
+(add-hook 'after-init-hook #'emacs-reloaded)
 
 
 ;;================================================================================
