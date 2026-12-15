@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 declare -a fonts=(
     FiraCode
     FiraMono
@@ -9,13 +11,13 @@ declare -a fonts=(
 version='3.4.0'
 fonts_dir="${HOME}/.local/share/fonts"
 
-if [[ -f "${fonts_dir}/FiraCodeNerdFont-Regular.ttf" ]]; then
-    exit 0
-fi
-
 mkdir -p "${fonts_dir}"
 
 for font in "${fonts[@]}"; do
+    if compgen -G "${fonts_dir}/${font}*NerdFont*-Regular.?tf" >/dev/null; then
+        continue
+    fi
+
     zip_file="${font}.zip"
     download_url="https://github.com/ryanoasis/nerd-fonts/releases/download/v${version}/${zip_file}"
     echo "Downloading ${download_url}"
