@@ -816,8 +816,7 @@
 ;;================================================================================
 (use-package nerd-icons
   :ensure t
-  :init
-  (setq nerd-icons-font-family "MesloLGL Nerd Font Mono"))
+  :init (setq nerd-icons-font-family "MesloLGL Nerd Font Mono"))
 
 (use-package minions
   :ensure t
