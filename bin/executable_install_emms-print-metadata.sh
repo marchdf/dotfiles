@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 LOCAL_BIN="${HOME}/.local/bin"
 mkdir -p "${LOCAL_BIN}"
 
@@ -24,10 +26,15 @@ if [[ -z "${TAGLIB_INCLUDE}" ]]; then
     exit 0
 fi
 
+EMMS_UPSTREAM="https://git.savannah.gnu.org/git/emms.git"
+EMMS_MIRROR="https://github.com/emacsmirror/emms.git"
+
 if [[ -d "${EMMS_DIR}" ]]; then
-    git -C "${EMMS_DIR}" pull --quiet
+    git -C "${EMMS_DIR}" pull --quiet --ff-only "${EMMS_UPSTREAM}" master ||
+        git -C "${EMMS_DIR}" pull --quiet --ff-only "${EMMS_MIRROR}" master
 else
-    git clone --quiet https://git.savannah.gnu.org/git/emms.git "${EMMS_DIR}"
+    git clone --quiet "${EMMS_UPSTREAM}" "${EMMS_DIR}" ||
+        git clone --quiet "${EMMS_MIRROR}" "${EMMS_DIR}"
 fi
 
 cd "${EMMS_DIR}/src" || exit 1
