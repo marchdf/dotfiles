@@ -8,12 +8,12 @@ if [[ -x "$(command -v hunspell)" ]]; then
         exit 0
     fi
 
-    HUNSPELL_EN_US_BASE_URL="https://sourceforge.net/projects/wordlist/files/speller/2020.12.07/"
-    HUNSPELL_EN_US_NAME="hunspell-en_US-2020.12.07.zip"
+    HUNSPELL_EN_US_BASE_URL="https://github.com/en-wl/wordlist/releases/download/rel-2026.02.25/"
+    HUNSPELL_EN_US_NAME="hunspell-en_US-2026.02.25.zip"
 
     mkdir -p "${HUNSPELL_DICT_LOCATION}"
     cd "${HUNSPELL_DICT_LOCATION}" || exit 1
     wget "${HUNSPELL_EN_US_BASE_URL}${HUNSPELL_EN_US_NAME}"
-    unzip "${HUNSPELL_EN_US_NAME}" -- "*.aff" "*.dic" -d "${HUNSPELL_DICT_LOCATION}"
+    unzip "${HUNSPELL_EN_US_NAME}" "*.aff" "*.dic" -d "${HUNSPELL_DICT_LOCATION}"
     rm "${HUNSPELL_EN_US_NAME}"
 fi
