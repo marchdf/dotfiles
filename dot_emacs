@@ -1243,21 +1243,14 @@
   (define-key gptel-prefix-map (kbd "r") #'gptel-rewrite)
   (define-key gptel-prefix-map (kbd "g") #'gptel-menu)
   :config
-  (gptel-make-openai
-   "NVIDIA Inference"
-   :host "inference-api.nvidia.com"
-   :endpoint "/v1/chat/completions"
-   :key (lambda () (getenv "INFERENCE_API_KEY"))
-   :models '(aws/anthropic/claude-opus-4-5))
   (gptel-make-ollama
    "Ollama"
    :host "localhost:11434"
    :stream t
    :models '(deepseek-r1:14b llama3.2 mistral-small:latest))
-  (gptel-make-gh-copilot "Copilot")
   (setq
-   gptel-backend (gptel-get-backend "NVIDIA Inference")
-   gptel-model 'aws/anthropic/claude-opus-4-5
+   gptel-backend (gptel-make-gh-copilot "Copilot")
+   gptel-model (car (gptel-backend-models gptel-backend))
    gptel-default-mode 'org-mode))
 
 

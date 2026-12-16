@@ -3,7 +3,7 @@ name: "meeting-summarization"
 description: "Summarize VTT meeting transcripts into structured markdown. Use when asked to read, summarize, or extract insights from .vtt WebVTT transcript files, or when invoked to auto-discover and summarize unsummarized transcripts. Produces per-meeting summaries with discussion topics, technical decisions, action items, and customer sentiment analysis."
 compatibility: "No external dependencies required"
 metadata:
-  author: "Marc Henry de Frahan <mhenrydefrah@nvidia.com>"
+  author: "Marc Henry de Frahan"
   version: "1.0"
   tags:
     - meetings
