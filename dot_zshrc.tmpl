@@ -197,6 +197,9 @@ if [[ -x "$(command -v fnm)" ]]; then
     if [[ ! -x "$(command -v codex)" ]] && [[ -z "$(npm list -g --depth=0 --parseable @openai/codex 2>/dev/null)" ]]; then
         npm install -g @openai/codex@latest
     fi
+    if [[ ! -x "$(command -v markdownlint-cli2)" ]]; then
+       npm install -g markdownlint-cli2
+    fi
 fi
 
 zinit wait lucid light-mode for \
