@@ -1,0 +1,8 @@
+cursor-style = block
+shell-integration-features = no-cursor
+theme = Zenburned
+font-family = MesloLGL Nerd Font Mono
+env = TERM=xterm-256color
+window-new-tab-position = end
+copy-on-select = clipboard
+keybind = global:right_alt=toggle_quick_terminal
