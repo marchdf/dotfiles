@@ -6,3 +6,5 @@ env = TERM=xterm-256color
 window-new-tab-position = end
 copy-on-select = clipboard
 keybind = global:right_alt=toggle_quick_terminal
+keybind = ctrl+,=previous_tab
+keybind = ctrl+.=next_tab

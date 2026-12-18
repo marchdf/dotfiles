@@ -313,27 +313,18 @@
 
 ;;================================================================================
 ;;
-;; vterm terminal
+;; Terminals
 ;;
 ;;================================================================================
-(use-package vterm
+(use-package ghostel
   :ensure t
-  :bind
-  ("C-c t" . vterm)
-  ("C-c T" . vterm-other-window)
-  (:map
-   vterm-mode-map ("C-c C-k" . vterm-copy-mode) ("C-c C-l" . vterm-clear)
-   ;; Send C-g to the program running in vterm
-   ("C-g" . vterm-send-C-g)
-   ;; Keep a way to do “real” Emacs quit:
-   ("C-c C-g" . keyboard-quit))
-  :commands (vterm vterm-other-window)
+  :commands ghostel
+  :bind ("C-c t" . ghostel-project)
   :config
-  (defun vterm-send-C-g ()
-    "Send C-g to the program in vterm instead of quitting Emacs."
-    (interactive)
-    (vterm-send-key "g" nil nil t)))
-
+  (setopt ghostel-keymap-exceptions
+          (delete-dups (append ghostel-keymap-exceptions '("M-o" "M-;" "M-j" "M-m"))))
+  (with-eval-after-load 'avy
+    (advice-add 'avy-action-goto :after #'ghostel-maybe-leave-input)))
 
 ;;================================================================================
 ;;
@@ -474,8 +465,8 @@
   :ensure t
   :after consult
   :bind
-  (("M-." . embark-act)
-   ("M-," . embark-dwim)
+  (("C-c ." . embark-act)
+   ("C-c ," . embark-dwim)
    :map
    embark-general-map
    ("C-s" . consult-line)
@@ -768,11 +759,7 @@
         :config
         (use-package flyspell-correct
           :ensure t
-          :bind
-          (:map
-           flyspell-mode-map
-           ("C-." . flyspell-correct-at-point)
-           ("C-;" . flyspell-correct-wrapper)))
+          :bind (:map flyspell-mode-map ("C-;" . flyspell-correct-wrapper)))
 
         ;; No spell check for code snippets in Markdown
         (defun flyspell-verify-text-word ()

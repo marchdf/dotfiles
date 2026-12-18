@@ -312,8 +312,8 @@ backup_zsh_history
 function backup_zoxide_database() {
     if [[ -d "${_ZO_DATA_DIR}" ]]; then
         local zo_pfx="db_"
-        local zo_ext="-bak.zo"
-        local zo_data="${_ZO_DATA_DIR}/db.zo"
+        local zo_ext="-bak.txt"
+        local zo_data="${_ZO_DATA_DIR}/db.txt"
         local zo_data_bak="${_ZO_DATA_DIR}/${zo_pfx}$(date +\%Y_\%m_\%d)${zo_ext}"
         if [[ -f "${zo_data}" ]]; then
 {{- if eq .chezmoi.os "darwin" }}
