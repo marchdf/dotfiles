@@ -30,7 +30,10 @@
 (setq inhibit-startup-screen t)
 (setq kill-ring-max 200)
 (transient-mark-mode 1)
+(xterm-mouse-mode 1)
 (setq mouse-drag-copy-region t)
+(with-eval-after-load 'term/screen
+  (add-to-list 'xterm-screen-extra-capabilities 'setSelection))
 (setq user-full-name "Marc Henry de Frahan")
 (set-face-attribute 'default nil :height 110 :font "MesloLGL Nerd Font Mono-14")
 
@@ -1290,7 +1293,6 @@
     (define-key map (kbd "C-c C-z") 'comment-region)
     (define-key map (kbd "M-R") 'kill-rectangle)
     (define-key map (kbd "M-r") 'yank-rectangle)
-    (define-key map (kbd "M-k") 'kill-whole-line)
     (define-key map (kbd "C-c M-z") 'uncomment-region)
     map)
   "Keymap keys-minor-mode.")

@@ -93,6 +93,10 @@ if [[ -d "/opt/homebrew" ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
+# Remove inherited Zinit plugin directories from PATH. Loading
+# the plugins add them back to the top of the path.
+path=("${(@)path:#${(b)ZINIT_HOME}/plugins/*}")
+
 # combustion directory
 export COMBUSTION_DIR="${HOME}/combustion"
 export MASA_HOME="${COMBUSTION_DIR}/install/MASA"
@@ -208,7 +212,7 @@ zinit wait lucid light-mode for \
     "OMZP::git" \
     "OMZP::poetry" \
     "OMZP::pyenv" \
-    "OMZP::tmux" \
+    dl'https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/tmux/tmux.extra.conf; https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/tmux/tmux.only.conf' "OMZP::tmux" \
     "OMZP::zoxide"
 
 zinit ice lucid from"gh-r" as"command" \
@@ -243,9 +247,6 @@ plugins=()
 source ${ZSH}/oh-my-zsh.sh
 
 # User configuration
-
-# better terminal colors
-export TERM=xterm-256color
 
 # This is a bit sneaky... but nice!
 # Separate up arrow lookback for local and global ZSH history
