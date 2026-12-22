@@ -32,7 +32,7 @@ export PATH="${HOME}/.local/bin:${PATH}"
 # Install tools via uv
 UV_TOOLS=(poetry ipython)
 for tool in "${UV_TOOLS[@]}"; do
-    if [[ ! -x "$(command -v ${tool})" ]]; then
+    if [[ ! -x "$(command -v "${tool}")" ]]; then
         uv tool install "${tool}"
     fi
 done

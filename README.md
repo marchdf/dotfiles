@@ -4,8 +4,10 @@
   <p>&nbsp;</p>
   <img src="https://raw.githubusercontent.com/jglovier/dotfiles-logo/main/dotfiles-logo.png" height="100px" alt="dotfiles" />
 
-  <img src="https://img.shields.io/badge/macOS-%23.svg?style=flat-square&logo=apple&color=000000&logoColor=white" alt="macOS-badge" />
-  <img src="https://img.shields.io/badge/Linux-black?style=flat-square&logo=linux&logoColor=yellow&labelColor=000000" alt="Linux-badge" />
+  <p align="center">
+    <img src="https://img.shields.io/badge/macOS-%23.svg?style=flat-square&logo=apple&color=000000&logoColor=white" alt="macOS-badge" />
+    <img src="https://img.shields.io/badge/Linux-black?style=flat-square&logo=linux&logoColor=yellow&labelColor=000000" alt="Linux-badge" />
+  </p>
 
   [![chezmoi][chezmoi-badge]][chezmoi-web]
   [![license][license-badge]][license-file]
@@ -14,7 +16,7 @@
   [chezmoi-web]:   https://github.com/twpayne/chezmoi
   [chezmoi-badge]: https://img.shields.io/badge/Powered%20by-chezmoi-blue.svg
   [license-badge]: https://img.shields.io/github/license/marchdf/dotfiles
-  [license-file]:  https://github.com/marchdf/dotfiles/blob/main/LICENSE
+  [license-file]:  https://github.com/marchdf/dotfiles/blob/main/LICENSE.md
 
 </div>
 
