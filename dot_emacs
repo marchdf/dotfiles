@@ -31,6 +31,7 @@
 (setq kill-ring-max 200)
 (transient-mark-mode 1)
 (xterm-mouse-mode 1)
+(mouse-wheel-mode 1)
 (setq mouse-drag-copy-region t)
 (with-eval-after-load 'term/screen
   (add-to-list 'xterm-screen-extra-capabilities 'setSelection))
@@ -324,6 +325,7 @@
   :commands ghostel
   :bind ("C-c t" . ghostel-project)
   :config
+  (setq ghostel-enable-osc52 t)
   (setopt ghostel-keymap-exceptions
           (delete-dups (append ghostel-keymap-exceptions '("M-o" "M-;" "M-j" "M-m"))))
   (with-eval-after-load 'avy
