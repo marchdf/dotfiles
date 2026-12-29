@@ -195,7 +195,7 @@ if [[ -x "$(command -v fnm)" ]]; then
     export FNM_DIR="${HOME}/.local/share/fnm-${CPUTYPE}"
     eval "$(fnm env --use-on-cd --shell zsh)"
     if [[ -z "$(fnm list 2>/dev/null | grep -v system)" ]]; then
-        fnm install --lts
+        fnm install --lts --use
         fnm default lts-latest
     fi
     if [[ ! -x "$(command -v codex)" ]] && [[ -z "$(npm list -g --depth=0 --parseable @openai/codex 2>/dev/null)" ]]; then
